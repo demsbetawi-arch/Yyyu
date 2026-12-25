@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAREL STORE — SI PROXY & Tools Host BJ / REME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07050d;
+      --bg-card: rgba(18, 12, 33, 0.88);
+      --bg-card-hover: rgba(29, 18, 54, 0.96);
+      --purple: #9d4edd;
+      --purple-bright: #c77dff;
+      --purple-deep: #5a189a;
+      --accent-gold: #ffd166;
+      --text-main: #f5f0ff;
+      --text-muted: #b8a9d9;
+      --border-glow: rgba(199, 125, 255, 0.35);
+      --success: #38d996;
+      --danger: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(157, 78, 221, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(90, 24, 154, 0.28), transparent 45%),
+        linear-gradient(180deg, #07050d 0%, #0d0719 55%, #07050d 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(199, 125, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(199, 125, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 5, 13, 0.85);
+      border-bottom: 1px solid var(--border-glow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-decoration: none;
+      text-shadow: 0 0 16px rgba(199, 125, 255, 0.7);
+    }
+
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--purple-bright); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(199, 125, 255, 0.55); }
+    .btn-ghost { background: rgba(157, 78, 221, 0.12); }
+    .btn-success { background: linear-gradient(135deg, #138a5b, #22b573); border-color: rgba(56, 217, 150, 0.5); }
+    .btn-danger { background: linear-gradient(135deg, #9b2226, #d62828); border-color: rgba(255, 107, 107, 0.5); }
+
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(157, 78, 221, 0.16); border: 1px solid var(--border-glow);
+      color: var(--purple-bright); font-size: 0.84rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 900;
+      background: linear-gradient(90deg, #fff, var(--purple-bright), var(--accent-gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
+    }
+    .hero p { max-width: 680px; margin: 0 auto 20px; color: var(--text-muted); line-height: 1.7; }
+    .promo-banner {
+      max-width: 760px; margin: 0 auto 22px; padding: 12px 16px; border-radius: 14px;
+      border: 1px solid rgba(255, 209, 102, 0.45); background: rgba(255, 209, 102, 0.09);
+      color: var(--accent-gold); font-size: 0.9rem; font-weight: 700;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    section { padding: 42px 0; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.3rem, 3vw, 1.9rem); color: #fff; }
+    .section-head p { color: var(--text-muted); font-size: 0.94rem; margin-top: 4px; }
+
+    .changelog-card, .panel, .card, .order-box, .admin-box {
+      background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 20px; padding: 22px;
+    }
+    .changelog-card { display: grid; gap: 12px; }
+    .changelog-item {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+    }
+    .changelog-date { color: var(--purple-bright); font-size: 0.82rem; font-weight: 700; }
+
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn {
+      padding: 8px 15px; border-radius: 10px; border: 1px solid var(--border-glow);
+      background: rgba(18, 12, 33, 0.75); color: var(--text-muted); font-weight: 700; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: linear-gradient(135deg, var(--purple-deep), var(--purple)); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; background: rgba(199, 125, 255, 0.16); color: var(--purple-bright); margin-bottom: 8px; }
+    .tag.gold { background: rgba(255, 209, 102, 0.16); color: var(--accent-gold); }
+    .price-list { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .price-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(199,125,255,0.16); font-size: 0.9rem; }
+    .price-old { display: block; font-size: 0.75rem; color: var(--text-muted); text-decoration: line-through; text-align: right; }
+    .price-item strong { color: var(--accent-gold); }
+    .select-btn { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border-glow); background: rgba(157, 78, 221, 0.2); color: #fff; font-weight: 700; cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .qris-box { margin-top: 14px; padding: 14px; border-radius: 14px; border: 1px dashed rgba(199,125,255,0.45); text-align: center; }
+    .qris-box img { width: 200px; max-width: 100%; border-radius: 12px; background: #fff; padding: 8px; cursor: zoom-in; }
+
+    .order-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; border-color: var(--purple-bright); }
+    .form-grid { display: grid; gap: 12px; }
+    .field-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--purple-bright); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border-glow);
+      background: rgba(7, 5, 13, 0.88); color: #fff; font-family: inherit;
+    }
+
+    .proof-preview { display: none; width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; margin-top: 8px; }
+    .proof-preview.show { display: block; }
+    .hint-note { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+    .status-box { margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(7,5,13,0.72); border: 1px solid var(--border-glow); display: grid; gap: 8px; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; width: fit-content; }
+    .pill.pending { background: rgba(255,209,102,0.2); color: var(--accent-gold); }
+    .pill.confirmed { background: rgba(56,217,150,0.2); color: var(--success); }
+    .pill.rejected { background: rgba(255,107,107,0.2); color: var(--danger); }
+
+    .admin-orders { display: grid; gap: 12px; margin-top: 16px; }
+    .admin-row { padding: 14px; border-radius: 14px; background: rgba(7,5,13,0.72); border: 1px solid rgba(199,125,255,0.22); display: grid; gap: 8px; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    footer { border-top: 1px solid var(--border-glow); padding: 26px 0 42px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    .float-wa { position: fixed; right: 20px; bottom: 20px; z-index: 60; padding: 13px 18px; border-radius: 999px; background: linear-gradient(135deg, #1db954, #128c7e); color: #fff; font-weight: 800; text-decoration: none; }
+
+    .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(7,5,13,0.88); align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-card { background: #120c21; border: 1px solid var(--purple-bright); border-radius: 20px; padding: 20px; max-width: 420px; width: 100%; text-align: center; }
+    .modal-card img { width: 100%; border-radius: 12px; background: #fff; padding: 8px; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: #1a1030; border: 1px solid var(--purple-bright); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 700; z-index: 120; transition: transform 0.25s; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">FAREL STORE</a>
+      <nav class="nav-links">
+        <a href="#updates">Update</a>
+        <a href="#info-product">Info Product</a>
+        <a href="#payment">Payment</a>
+        <a href="#order">Order &amp; Cek</a>
+        <a href="#seller-panel">Seller Panel</a>
+      </nav>
+      <a href="#order" class="btn">Beli Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge"><span class="dot"></span> SI PROXY • TOOLS HOST BJ DAN REME</div>
+        <h1>FAREL STORE</h1>
+        <p>Checkout langsung dengan Username Proxy, upload bukti bayar ke backend gratis (Supabase), cek status pakai kode <strong>FS-xxxx</strong>, dan konfirmasi dari Seller Panel.</p>
+        <div class="promo-banner" id="fridayBanner">Harga normal aktif hari ini. Setiap hari Jumat otomatis diskon Rp 3.000 untuk paket Rupiah.</div>
+        <div class="hero-actions">
+          <a href="#info-product" class="btn">Lihat Daftar Harga</a>
+          <button class="btn btn-ghost" onclick="copyText('088971012907', 'Nomor seller disalin!')">Copy Seller: 088971012907</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="container">
+        <div class="section-head">
+          <h2>UPDATE &amp; CHANGELOG</h2>
+          <p>Catatan rilis, promo, dan status layanan.</p>
+        </div>
+        <div class="changelog-card">
+          <div class="changelog-item">
+            <div><strong>Backend Order &amp; Konfirmasi Seller</strong><br /><span class="hint-note">Order tersimpan ke Supabase + bukti bayar masuk Storage + status bisa dicek buyer.</span></div>
+            <span class="changelog-date">v4</span>
+          </div>
+          <div class="changelog-item">
+            <div><strong>Promo Hari Jumat Aktif</strong><br /><span class="hint-note">Potongan Rp 3.000 otomatis untuk paket Rupiah; LV Proxy Windows tetap ikut rate pasar.</span></div>
+            <span class="changelog-date">OTOMATIS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="info-product">
+      <div class="container">
+        <div class="section-head">
+          <h2>INFO PRODUCT</h2>
+          <p>Pilih paket sesuai perangkat dan durasi.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="windows">Windows</button>
+          <button class="filter-btn" data-filter="android">Android</button>
+          <button class="filter-btn" data-filter="lv">LV Proxy</button>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="payment">
+      <div class="container two-col">
+        <div class="panel">
+          <h3>Metode Pembayaran</h3>
+          <p class="hint-note">QRIS, GoPay, Dana, dan Via Diamond Lock (rate DL mengikuti pasar saat konfirmasi).</p>
+          <div class="qris-box">
+            <img src="qris.jpg" alt="QRIS FAREL STORE" onclick="openImageModal('qris.jpg', 'SCAN QRIS FAREL STORE')" />
+            <p class="hint-note" style="margin-top:8px;"><strong>Elizabeth kitchen</strong> • NMID: ID1023251383999 (A01)</p>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+              <button class="btn" type="button" onclick="openImageModal('qris.jpg', 'SCAN QRIS FAREL STORE')">Perbesar QRIS</button>
+              <button class="btn btn-ghost" type="button" onclick="copyText('ID1023251383999', 'NMID disalin!')">Copy NMID</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Cek Status Order (Buyer)</h3>
+          <p class="hint-note">Masukkan kode referensi <strong>FS-xxxx</strong> dan <strong>Username Proxy</strong> untuk melihat status konfirmasi seller.</p>
+          <div class="form-grid" style="margin-top:12px;">
+            <input type="text" id="checkRefCode" placeholder="Kode Ref (contoh: FS-4821)" />
+            <input type="text" id="checkProxyUser" placeholder="Username Proxy" />
+            <button class="btn" type="button" onclick="checkOrderStatus()">Cek Status</button>
+          </div>
+          <div class="status-box" id="checkResult">
+            <span class="hint-note">Belum ada pengecekan status.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="container">
+        <div class="order-box">
+          <div>
+            <span class="tag">Direct Checkout</span>
+            <h2 style="font-family:'Orbitron',sans-serif;margin-bottom:8px;">FORM ORDER &amp; UPLOAD BUKTI</h2>
+            <p class="hint-note">
+              1. Isi Nama/GrowID &amp; Username Proxy.<br />
+              2. Bayar via QRIS/E-Wallet/DL lalu pilih file bukti transfer.<br />
+              3. Klik Submit untuk menyimpan order ke Supabase &amp; mendapatkan kode <strong>FS-xxxx</strong>.
+            </p>
+            <div class="status-box" id="lastSubmittedBox" style="display:none;"></div>
+          </div>
+
+          <form class="form-grid" onsubmit="submitOrder(event)">
+            <div>
+              <label class="field-label" for="buyerName">Nama / GrowID</label>
+              <input type="text" id="buyerName" required placeholder="Contoh: FarelGT" />
+            </div>
+            <div>
+              <label class="field-label" for="proxyUsername">Username Proxy</label>
+              <input type="text" id="proxyUsername" required placeholder="Username untuk aktivasi proxy" />
+            </div>
+            <div>
+              <label class="field-label" for="packageSelect">Paket</label>
+              <select id="packageSelect"></select>
+            </div>
+            <div>
+              <label class="field-label" for="paymentSelect">Metode Pembayaran</label>
+              <select id="paymentSelect">
+                <option value="QRIS">QRIS</option>
+                <option value="GoPay">GoPay</option>
+                <option value="Dana">Dana</option>
+                <option value="Via Diamond Lock">Via Diamond Lock</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="proofFile">Bukti Pembayaran (Gambar)</label>
+              <input type="file" id="proofFile" accept="image/*" required onchange="previewProof(event)" />
+              <img id="proofPreview" class="proof-preview" alt="Preview bukti" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn" style="flex:1;" id="submitOrderBtn">Submit Order</button>
+              <button type="button" class="btn btn-ghost" onclick="copyOrderWaText()">Salin Teks WA</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="seller-panel">
+      <div class="container">
+        <div class="section-head">
+          <h2>SELLER PANEL (KONFIRMASI ORDER)</h2>
+          <p>Login akun admin Supabase untuk melihat bukti bayar dan klik Konfirmasi / Tolak.</p>
+        </div>
+        <div class="admin-box">
+          <div class="two-col" id="adminLoginBox">
+            <input type="email" id="adminEmail" placeholder="Email Admin Supabase" />
+            <input type="password" id="adminPassword" placeholder="Password Admin" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn" type="button" onclick="adminLogin()">Login Admin</button>
+            <button class="btn btn-ghost" type="button" onclick="loadAdminOrders()">Refresh Antrean</button>
+            <button class="btn btn-ghost" type="button" onclick="adminLogout()">Logout</button>
+          </div>
+          <div class="hint-note" id="adminAuthStatus" style="margin-top:10px;">Status: Belum login.</div>
+          <div class="admin-orders" id="adminOrdersList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><strong>FAREL STORE</strong> • SI PROXY (Tools Host BJ &amp; REME) • Seller: 088971012907</div>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/6288971012907" target="_blank" rel="noopener">WA Seller</a>
+
+  <div class="modal" id="imgModal" onclick="closeImgModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" style="font-family:'Orbitron',sans-serif;margin-bottom:10px;">PREVIEW</h3>
+      <img id="modalImg" src="" alt="Preview" />
+      <button class="btn" onclick="closeImgModal()" style="margin-top:12px;width:100%;">Tutup</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Tersalin!</div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // Isi dengan kredensial project Supabase kamu (lihat config.example.js / README.md)
+    const SUPABASE_URL = window.FAREL_CONFIG?.SUPABASE_URL || 'https://YOUR-PROJECT.supabase.co';
+    const SUPABASE_ANON_KEY = window.FAREL_CONFIG?.SUPABASE_ANON_KEY || 'YOUR-ANON-KEY';
+
+    const isConfigured = !SUPABASE_URL.includes('YOUR-PROJECT') && !SUPABASE_ANON_KEY.includes('YOUR-ANON-KEY');
+    const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const isFriday = new Date().getDay() === 5;
+    const FRIDAY_DISCOUNT = 3000;
+    let lastRefCode = '';
+
+    const products = [
+      { cat: 'windows', tag: 'Windows', tagClass: '', title: 'WINDOWS PERMANENT', cta: 'Pilih Paket', items: [{ label: 'Permanent', basePrice: 88000 }] },
+      { cat: 'windows', tag: 'Fleksibel', tagClass: 'gold', title: 'WINDOWS FLEX', cta: 'Order Flex', items: [
+        { label: 'Flex 7 Hari', basePrice: 27500 }, { label: 'Flex 15 Hari', basePrice: 50000 },
+        { label: 'Flex 30 Hari', basePrice: 88000 }, { label: 'Flex Permanent', basePrice: 275000 }
+      ]},
+      { cat: 'android', tag: 'Android', tagClass: '', title: 'ANDROID STANDAR', cta: 'Pilih Paket', items: [
+        { label: 'Per Minggu', basePrice: 27500 }, { label: 'Per Bulan', basePrice: 38500 }, { label: 'Permanent', basePrice: 55000 }
+      ]},
+      { cat: 'android', tag: 'Hemat 15%', tagClass: 'gold', title: 'ANDROID DUAL (1 KEY 2 HP)', cta: 'Pilih Paket', items: [
+        { label: 'Per Minggu', basePrice: 47000 }, { label: 'Per Bulan', basePrice: 65500 }, { label: 'Permanent', basePrice: 93500 }
+      ]},
+      { cat: 'lv', tag: 'Easy Setup', tagClass: '', title: 'LV PROXY WINDOWS', cta: 'Sewa Per Jam', items: [{ label: 'Per Jam (Lowping)', dlText: '10 DL' }] }
+    ];
+
+    const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+    if (isFriday) {
+      document.getElementById('fridayBanner').textContent = 'JUMAT BERKAH: Diskon Rp 3.000 otomatis aktif untuk semua paket Rupiah hari ini.';
+    }
+
+    const grid = document.getElementById('productGrid');
+    const select = document.getElementById('packageSelect');
+
+    products.forEach((prod) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.cat = prod.cat;
+      const rows = prod.items.map((item) => {
+        if (item.dlText) {
+          const val = `LV PROXY WINDOWS - ${item.dlText} / JAM (Rate mengikuti pasar)`;
+          select.add(new Option(`${prod.title} (${item.label}) - ${item.dlText}`, val));
+          return `<li class="price-item"><span>${item.label}</span><strong>${item.dlText}</strong></li>`;
+        }
+        const finalPrice = isFriday ? Math.max(0, item.basePrice - FRIDAY_DISCOUNT) : item.basePrice;
+        const val = `${prod.title} ${item.label} - ${formatRp(finalPrice)}${isFriday ? ' (Promo Jumat -Rp 3.000)' : ''}`;
+        select.add(new Option(`${prod.title} (${item.label}) - ${formatRp(finalPrice)}`, val));
+        const old = isFriday ? `<span class="price-old">${formatRp(item.basePrice)}</span>` : '';
+        return `<li class="price-item"><span>${item.label}</span><div>${old}<strong>${formatRp(finalPrice)}</strong></div></li>`;
+      }).join('');
+      const lastVal = select.options[select.options.length - 1].value;
+      card.innerHTML = `<div><span class="tag ${prod.tagClass}">${prod.tag}</span><h3>${prod.title}</h3><ul class="price-list">${rows}</ul></div><button class="select-btn" type="button" data-pick="${encodeURIComponent(lastVal)}">${prod.cta}</button>`;
+      grid.appendChild(card);
+    });
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick]');
+      if (!btn) return;
+      select.value = decodeURIComponent(btn.dataset.pick);
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast('Paket dipilih');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#productGrid .card').forEach((c) => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    window.showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    };
+    window.copyText = (txt, msg) => navigator.clipboard.writeText(txt).then(() => showToast(msg));
+    window.openImageModal = (src, title) => {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('imgModal').classList.add('open');
+    };
+    window.closeImgModal = () => document.getElementById('imgModal').classList.remove('open');
+
+    window.previewProof = (e) => {
+      const file = e.target.files?.[0];
+      const img = document.getElementById('proofPreview');
+      if (!file) return img.classList.remove('show');
+      img.src = URL.createObjectURL(file);
+      img.classList.add('show');
+    };
+
+    window.copyOrderWaText = () => {
+      const name = document.getElementById('buyerName').value.trim() || '-';
+      const user = document.getElementById('proxyUsername').value.trim() || '-';
+      const pkg = select.value;
+      const pay = document.getElementById('paymentSelect').value;
+      const txt = `Halo FAREL STORE, order ${lastRefCode || '(submit dulu)'}
+- Nama/GrowID: ${name}
+- Username Proxy: ${user}
+- Paket: ${pkg}
+- Payment: ${pay}`;
+      copyText(txt, 'Teks WA disalin!');
+    };
+
+    window.submitOrder = async (e) => {
+      e.preventDefault();
+      if (!isConfigured || !supabase) {
+        return showToast('Isi SUPABASE_URL & ANON_KEY dulu di config.js');
+      }
+      const btn = document.getElementById('submitOrderBtn');
+      const file = document.getElementById('proofFile').files?.[0];
+      if (!file) return showToast('Pilih gambar bukti pembayaran dulu');
+
+      const buyerName = document.getElementById('buyerName').value.trim();
+      const proxyUsername = document.getElementById('proxyUsername').value.trim();
+      const packageLabel = select.value;
+      const paymentMethod = document.getElementById('paymentSelect').value;
+      const refCode = 'FS-' + Math.floor(1000 + Math.random() * 9000);
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const proofPath = `${refCode}/${Date.now()}.${ext}`;
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+      try {
+        const up = await supabase.storage.from('payment-proofs').upload(proofPath, file, { upsert: false });
+        if (up.error) throw up.error;
+
+        const priceNote = packageLabel.includes('Rate mengikuti pasar')
+          ? 'Rate DL mengikuti pasar'
+          : (isFriday ? 'Promo Jumat (-Rp 3.000)' : 'Normal');
+
+        const ins = await supabase.from('orders').insert({
+          ref_code: refCode,
+          buyer_name: buyerName,
+          proxy_username: proxyUsername,
+          package_label: packageLabel,
+          payment_method: paymentMethod,
+          price_note: priceNote,
+          proof_path: proofPath,
+          status: 'pending'
+        });
+        if (ins.error) throw ins.error;
+
+        lastRefCode = refCode;
+        document.getElementById('checkRefCode').value = refCode;
+        document.getElementById('checkProxyUser').value = proxyUsername;
+
+        const box = document.getElementById('lastSubmittedBox');
+        box.style.display = 'grid';
+        box.innerHTML = `<span class="pill pending">PENDING</span><strong>Kode Ref: ${refCode}</strong><span class="hint-note">Order tersimpan. Cek status di bagian Payment atau tunggu konfirmasi seller.</span>`;
+        showToast(`Order ${refCode} terkirim!`);
+      } catch (err) {
+        showToast('Gagal kirim: ' + (err.message || 'cek RLS/bucket'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Order';
+      }
+    };
+
+    window.checkOrderStatus = async () => {
+      if (!isConfigured || !supabase) return showToast('Supabase belum dikonfigurasi');
+      const refCode = document.getElementById('checkRefCode').value.trim();
+      const proxyUser = document.getElementById('checkProxyUser').value.trim();
+      const box = document.getElementById('checkResult');
+      if (!refCode || !proxyUser) return showToast('Isi Kode Ref & Username Proxy');
+
+      const { data, error } = await supabase.rpc('check_order_status', {
+        p_ref_code: refCode,
+        p_proxy_username: proxyUser
+      });
+      if (error) return (box.innerHTML = `<span class="hint-note">Error: ${error.message}</span>`);
+      const row = data?.[0];
+      if (!row) return (box.innerHTML = `<span class="hint-note">Order tidak ditemukan.</span>`);
+      box.innerHTML = `<span class="pill ${row.status}">${row.status.toUpperCase()}</span><strong>${row.ref_code} — ${row.package_label}</strong><span class="hint-note">Payment: ${row.payment_method}${row.admin_note ? ' • Catatan: ' + row.admin_note : ''}</span>`;
+    };
+
+    window.adminLogin = async () => {
+      if (!isConfigured || !supabase) return showToast('Supabase belum dikonfigurasi');
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return showToast('Login gagal: ' + error.message);
+      document.getElementById('adminAuthStatus').textContent = 'Status: Login sebagai ' + email;
+      showToast('Login berhasil');
+      loadAdminOrders();
+    };
+
+    window.adminLogout = async () => {
+      if (!supabase) return;
+      await supabase.auth.signOut();
+      document.getElementById('adminAuthStatus').textContent = 'Status: Sudah logout.';
+      document.getElementById('adminOrdersList').innerHTML = '';
+    };
+
+    window.loadAdminOrders = async () => {
+      if (!isConfigured || !supabase) return showToast('Supabase belum dikonfigurasi');
+      const { data: sess } = await supabase.auth.getSession();
+      if (!sess?.session) return showToast('Login admin dulu');
+
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(30);
+      if (error) return showToast('Gagal load: ' + error.message);
+
+      const list = document.getElementById('adminOrdersList');
+      list.innerHTML = '';
+      for (const row of data || []) {
+        let signedUrl = '';
+        const s = await supabase.storage.from('payment-proofs').createSignedUrl(row.proof_path, 300);
+        if (!s.error) signedUrl = s.data.signedUrl;
+
+        const el = document.createElement('div');
+        el.className = 'admin-row';
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong>${row.ref_code} • ${row.proxy_username}</strong>
+            <span class="pill ${row.status}">${row.status.toUpperCase()}</span>
+          </div>
+          <div class="hint-note">${row.buyer_name} — ${row.package_label} (${row.payment_method}) • ${row.price_note}</div>
+          <input type="text" id="note-${row.id}" value="${(row.admin_note || '').replace(/"/g, '&quot;')}" placeholder="Catatan aktivasi / alasan reject" />
+          <div class="admin-actions">
+            ${signedUrl ? `<button class="btn btn-ghost" type="button" data-proof="${signedUrl}" data-ref="${row.ref_code}">Lihat Bukti</button>` : ''}
+            <button class="btn btn-success" type="button" data-act="confirmed" data-id="${row.id}">Konfirmasi</button>
+            <button class="btn btn-danger" type="button" data-act="rejected" data-id="${row.id}">Tolak</button>
+          </div>
+        `;
+        list.appendChild(el);
+      }
+
+      list.onclick = async (e) => {
+        const proofBtn = e.target.closest('[data-proof]');
+        if (proofBtn) return openImageModal(proofBtn.dataset.proof, 'BUKTI ' + proofBtn.dataset.ref);
+
+        const actBtn = e.target.closest('[data-act]');
+        if (!actBtn) return;
+        const id = actBtn.dataset.id;
+        const status = actBtn.dataset.act;
+        const adminNote = document.getElementById('note-' + id)?.value || '';
+        const { error: uErr } = await supabase
+          .from('orders')
+          .update({ status, admin_note: adminNote, confirmed_at: status === 'confirmed' ? new Date().toISOString() : null })
+          .eq('id', id);
+        if (uErr) return showToast('Update gagal: ' + uErr.message);
+        showToast(`Order diupdate: ${status}`);
+        loadAdminOrders();
+      };
+    };
+  </script>
+  <script src="config.js" onerror="void(0)"></script>
+</body>
+</html>
