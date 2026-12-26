@@ -106,13 +106,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: linear-gradient(135deg, var(--purple-deep), var(--purple));
       color: #fff;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
@@ -284,7 +284,6 @@
     .price-old { display: block; font-size: 0.74rem; color: var(--text-muted); text-decoration: line-through; text-align: right; }
     .price-btn strong { color: var(--accent-gold); font-weight: 800; }
 
-    /* Hidden order section until a specific product/variant is clicked */
     #order { display: none; }
     #order.open { display: block; }
 
@@ -371,6 +370,7 @@
       font-size: 0.92rem;
       transition: border-color 0.18s;
     }
+    input:disabled { opacity: 0.65; cursor: not-allowed; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple-bright); }
 
     .proof-preview {
@@ -423,6 +423,18 @@
       display: grid;
       gap: 10px;
     }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(157, 78, 221, 0.12);
+      color: var(--purple-bright);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: rgba(157, 78, 221, 0.25); color: #fff; }
     .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     footer {
@@ -513,7 +525,7 @@
       <div class="container">
         <div class="badge"><span class="dot"></span> SI PROXY • TOOLS HOST BJ DAN REME</div>
         <h1>FAREL STORE</h1>
-        <p>Klik langsung paket yang ingin kamu beli di daftar produk untuk membuka form order, bayar lewat QRIS, lalu cek status memakai kode <strong>FS-xxxx</strong>.</p>
+        <p>Klik langsung paket yang ingin kamu beli untuk membuka form order, bayar lewat QRIS, lalu cek status memakai kode <strong>FS-xxxx</strong>.</p>
         <div class="promo-banner" id="fridayBanner">Harga normal aktif hari ini. Setiap hari Jumat otomatis diskon Rp 3.000 untuk paket Rupiah.</div>
         <div class="hero-actions">
           <a href="#info-product" class="btn">Lihat Daftar Harga</a>
@@ -535,12 +547,12 @@
                 <strong>Payment Gopay,Dana,Diamond lock removed</strong><br />
                 <span class="hint-note">Metode pembayaran sementara hanya menggunakan QRIS.</span>
               </div>
-              <span class="changelog-date">v6.2</span>
+              <span class="changelog-date">v6.3</span>
             </div>
             <div class="changelog-item">
               <div>
-                <strong>Promo Hari Jumat Aktif</strong><br />
-                <span class="hint-note">Potongan Rp 3.000 otomatis untuk paket Rupiah; LV Proxy Windows Rp 12.000 / Jam.</span>
+                <strong>LV Proxy Auto-Key &amp; Promo Jumat</strong><br />
+                <span class="hint-note">LV Proxy Rp 12.000 / Jam tanpa request username; key dikirim via balasan seller/WA.</span>
               </div>
               <span class="changelog-date">OTOMATIS</span>
             </div>
@@ -584,7 +596,7 @@
             <span class="tag">Direct Checkout</span>
             <h3 style="font-family:'Orbitron',sans-serif;font-size:1.15rem;">Alur Pembelian</h3>
             <ul class="steps-list">
-              <li><span class="step-num">1</span><span>Isi <strong>Nomor WA Buyer</strong> dan <strong>Username Proxy</strong>.</span></li>
+              <li><span class="step-num">1</span><span>Isi <strong>Nomor WA Buyer</strong>. Untuk <strong>LV Proxy</strong>, username otomatis <code>LV-AUTO</code> (key di-generate tim).</span></li>
               <li><span class="step-num">2</span><span>Pilih metode <strong>QRIS</strong> untuk menampilkan kode pembayaran.</span></li>
               <li><span class="step-num">3</span><span>Upload bukti transfer lalu klik <strong>Submit Order</strong> untuk dapat kode <strong>FS-xxxx</strong>.</span></li>
             </ul>
@@ -608,7 +620,7 @@
                 <input type="tel" id="buyerWa" required placeholder="Contoh: 081234567890" />
               </div>
               <div>
-                <label class="field-label" for="proxyUsername">Username Proxy</label>
+                <label class="field-label" for="proxyUsername" id="proxyUsernameLabel">Username Proxy</label>
                 <input type="text" id="proxyUsername" required placeholder="Username aktivasi" />
               </div>
             </div>
@@ -640,12 +652,12 @@
       <div class="container">
         <div class="section-head">
           <h2>CEK STATUS ORDER</h2>
-          <p>Masukkan kode referensi dan Username Proxy untuk melihat hasil verifikasi.</p>
+          <p>Masukkan kode referensi dan Username Proxy (atau <code>LV-AUTO</code> untuk LV Proxy).</p>
         </div>
         <div class="surface">
           <div class="form-row-2">
             <input type="text" id="checkRefCode" placeholder="Kode Ref (contoh: FS-4821)" />
-            <input type="text" id="checkProxyUser" placeholder="Username Proxy" />
+            <input type="text" id="checkProxyUser" placeholder="Username Proxy / LV-AUTO" />
           </div>
           <div style="margin-top:12px;">
             <button class="btn" type="button" onclick="checkOrderStatus()">Cek Status</button>
@@ -661,7 +673,7 @@
       <div class="container">
         <div class="section-head">
           <h2>SELLER PANEL</h2>
-          <p>Login akun admin untuk memeriksa bukti transfer dan mengonfirmasi pesanan.</p>
+          <p>Request key LV Proxy ke teman, balas pesan/key ke buyer, lalu konfirmasi atau tolak order.</p>
         </div>
         <div class="surface">
           <div class="form-row-2" id="adminLoginBox">
@@ -712,6 +724,8 @@
     const FRIDAY_DISCOUNT = 3000;
     let lastRefCode = '';
     let selectedPackageValue = '';
+    let selectedCategory = '';
+    let cachedOrders = [];
 
     const sellerPanel = document.getElementById('seller-panel');
     const orderSection = document.getElementById('order');
@@ -777,7 +791,7 @@
       { cat: 'android', tag: 'Hemat 15%', tagClass: 'gold', title: 'ANDROID DUAL (1 KEY 2 HP)', items: [
         { label: 'Per Minggu', basePrice: 47000 }, { label: 'Per Bulan', basePrice: 65500 }, { label: 'Permanent', basePrice: 93500 }
       ]},
-      { cat: 'lv', tag: 'Easy Setup', tagClass: '', title: 'LV PROXY WINDOWS', items: [{ label: 'Per Jam (Lowping)', basePrice: 12000, unitSuffix: ' / Jam' }] }
+      { cat: 'lv', tag: 'Auto-Key', tagClass: '', title: 'LV PROXY WINDOWS', items: [{ label: 'Per Jam (Lowping)', basePrice: 12000, unitSuffix: ' / Jam' }] }
     ];
 
     const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
@@ -787,6 +801,8 @@
     }
 
     const grid = document.getElementById('productGrid');
+    const proxyInput = document.getElementById('proxyUsername');
+    const proxyLabel = document.getElementById('proxyUsernameLabel');
 
     products.forEach((prod) => {
       const card = document.createElement('article');
@@ -797,11 +813,25 @@
         const finalPrice = isFriday ? Math.max(0, item.basePrice - FRIDAY_DISCOUNT) : item.basePrice;
         const val = `${prod.title} ${item.label} - ${formatRp(finalPrice)}${suffix}${isFriday ? ' (Promo Jumat -Rp 3.000)' : ''}`;
         const old = isFriday ? `<span class="price-old">${formatRp(item.basePrice)}${suffix}</span>` : '';
-        return `<li><button type="button" class="price-btn" data-pick="${encodeURIComponent(val)}"><span>${item.label}</span><div>${old}<strong>${formatRp(finalPrice)}${suffix}</strong></div></button></li>`;
+        return `<li><button type="button" class="price-btn" data-cat="${prod.cat}" data-pick="${encodeURIComponent(val)}"><span>${item.label}</span><div>${old}<strong>${formatRp(finalPrice)}${suffix}</strong></div></button></li>`;
       }).join('');
       card.innerHTML = `<div><span class="tag ${prod.tagClass}">${prod.tag}</span><h3>${prod.title}</h3><ul class="price-list">${rows}</ul></div>`;
       grid.appendChild(card);
     });
+
+    function syncProxyFieldMode(cat) {
+      if (cat === 'lv') {
+        proxyLabel.textContent = 'Username Proxy (Otomatis LV Proxy)';
+        proxyInput.value = 'LV-AUTO';
+        proxyInput.disabled = true;
+        proxyInput.required = false;
+      } else {
+        proxyLabel.textContent = 'Username Proxy';
+        if (proxyInput.value === 'LV-AUTO') proxyInput.value = '';
+        proxyInput.disabled = false;
+        proxyInput.required = true;
+      }
+    }
 
     grid.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-pick]');
@@ -809,9 +839,11 @@
       document.querySelectorAll('.price-btn').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');
 
+      selectedCategory = btn.dataset.cat || '';
       selectedPackageValue = decodeURIComponent(btn.dataset.pick);
       document.getElementById('selectedProductLabel').textContent = selectedPackageValue;
       document.getElementById('lastSubmittedBox').style.display = 'none';
+      syncProxyFieldMode(selectedCategory);
 
       orderSection.classList.add('open');
       orderSection.setAttribute('aria-hidden', 'false');
@@ -859,7 +891,7 @@
 
     window.copyOrderWaText = () => {
       const wa = document.getElementById('buyerWa').value.trim() || '-';
-      const user = document.getElementById('proxyUsername').value.trim() || '-';
+      const user = selectedCategory === 'lv' ? 'LV-AUTO (tanpa request username)' : (proxyInput.value.trim() || '-');
       const pkg = selectedPackageValue || '-';
       const pay = document.getElementById('paymentSelect').value || '-';
       const txt = `Halo FAREL STORE, order ${lastRefCode || '(submit dulu)'}\n- No. WA Buyer: ${wa}\n- Username Proxy: ${user}\n- Paket: ${pkg}\n- Payment: ${pay}`;
@@ -873,6 +905,10 @@
       return `https://wa.me/${digits}`;
     }
 
+    function escapeAttr(str) {
+      return (str || '').replace(/"/g, '&quot;');
+    }
+
     window.submitOrder = async (e) => {
       e.preventDefault();
       if (!selectedPackageValue) return showToast('Pilih paketnya dulu di daftar produk');
@@ -883,7 +919,9 @@
       if (!file) return showToast('Pilih gambar bukti pembayaran dulu');
 
       const buyerWa = document.getElementById('buyerWa').value.trim();
-      const proxyUsername = document.getElementById('proxyUsername').value.trim();
+      const proxyUsername = selectedCategory === 'lv' ? 'LV-AUTO' : proxyInput.value.trim();
+      if (!proxyUsername) return showToast('Isi Username Proxy dulu');
+
       const packageLabel = selectedPackageValue;
       const paymentMethod = document.getElementById('paymentSelect').value;
       if (paymentMethod !== 'QRIS') return showToast('Pilih metode pembayaran QRIS dulu');
@@ -918,7 +956,7 @@
 
         const box = document.getElementById('lastSubmittedBox');
         box.style.display = 'grid';
-        box.innerHTML = `<span class="pill pending">PENDING</span><strong>Kode Ref: ${refCode}</strong><span class="hint-note">Order tersimpan. Cek status di bagian Cek Status atau tunggu konfirmasi seller.</span>`;
+        box.innerHTML = `<span class="pill pending">PENDING</span><strong>Kode Ref: ${refCode}</strong><span class="hint-note">Username cek: <code>${proxyUsername}</code>. Pantau status &amp; balasan/key di Cek Status.</span>`;
         showToast(`Order ${refCode} terkirim!`);
       } catch (err) {
         showToast('Gagal kirim: ' + (err.message || 'cek RLS/bucket'));
@@ -942,7 +980,10 @@
       if (error) return (box.innerHTML = `<span class="hint-note">Error: ${error.message}</span>`);
       const row = data?.[0];
       if (!row) return (box.innerHTML = `<span class="hint-note">Order tidak ditemukan.</span>`);
-      box.innerHTML = `<span class="pill ${row.status}">${row.status.toUpperCase()}</span><strong>${row.ref_code} — ${row.package_label}</strong><span class="hint-note">Payment: ${row.payment_method}${row.admin_note ? ' • Catatan: ' + row.admin_note : ''}</span>`;
+      const noteHtml = row.admin_note
+        ? `<div style="margin-top:4px;padding:10px 12px;border-radius:10px;background:rgba(199,125,255,0.12);border:1px solid var(--border);color:#fff;"><strong>Balasan / Key Seller:</strong> ${row.admin_note}</div>`
+        : `<span class="hint-note">Belum ada balasan dari seller.</span>`;
+      box.innerHTML = `<span class="pill ${row.status}">${row.status.toUpperCase()}</span><strong>${row.ref_code} — ${row.package_label}</strong><span class="hint-note">Payment: ${row.payment_method}</span>${noteHtml}`;
     };
 
     window.adminLogin = async () => {
@@ -963,6 +1004,18 @@
       document.getElementById('adminOrdersList').innerHTML = '';
     };
 
+    function buildReplyWaHref(row, replyNote) {
+      const baseHref = normalizeWaLink(row.buyer_name);
+      if (!baseHref) return '';
+      const msg = [
+        `Halo buyer FAREL STORE, update order *${row.ref_code}*`,
+        `Paket: ${row.package_label}`,
+        `Status: *${String(row.status || '').toUpperCase()}*`,
+        replyNote ? `Pesan / Key: ${replyNote}` : ''
+      ].filter(Boolean).join('\n');
+      return `${baseHref}?text=${encodeURIComponent(msg)}`;
+    }
+
     window.loadAdminOrders = async () => {
       if (!isConfigured || !supabase) return showToast('Supabase belum dikonfigurasi');
       const { data: sess } = await supabase.auth.getSession();
@@ -975,14 +1028,18 @@
         .limit(30);
       if (error) return showToast('Gagal load: ' + error.message);
 
+      cachedOrders = data || [];
       const list = document.getElementById('adminOrdersList');
       list.innerHTML = '';
-      for (const row of data || []) {
+
+      for (const row of cachedOrders) {
         let signedUrl = '';
         const s = await supabase.storage.from('payment-proofs').createSignedUrl(row.proof_path, 300);
         if (!s.error) signedUrl = s.data.signedUrl;
 
-        const waLink = normalizeWaLink(row.buyer_name);
+        const isLv = (row.package_label || '').includes('LV PROXY') || row.proxy_username === 'LV-AUTO';
+        const waHref = buildReplyWaHref(row, row.admin_note || '');
+
         const el = document.createElement('div');
         el.className = 'admin-row';
         el.innerHTML = `
@@ -991,20 +1048,67 @@
             <span class="pill ${row.status}">${row.status.toUpperCase()}</span>
           </div>
           <div class="hint-note">WA Buyer: ${row.buyer_name} — ${row.package_label} (${row.payment_method}) • ${row.price_note}</div>
-          <input type="text" id="note-${row.id}" value="${(row.admin_note || '').replace(/"/g, '&quot;')}" placeholder="Catatan aktivasi / alasan reject" />
+          <div class="preset-row">
+            <button class="preset-btn" type="button" data-preset="KEY-LV-..." data-id="${row.id}">Template Key</button>
+            <button class="preset-btn" type="button" data-preset="Bukti transfer kurang jelas, silakan kirim ulang." data-id="${row.id}">Bukti Kurang Jelas</button>
+            <button class="preset-btn" type="button" data-preset="Sedang proses generate key ke tim, mohon tunggu." data-id="${row.id}">Proses Generate</button>
+          </div>
+          <input type="text" id="note-${row.id}" value="${escapeAttr(row.admin_note || '')}" placeholder="Isi Key LV Proxy / pesan balasan untuk buyer" />
           <div class="admin-actions">
             ${signedUrl ? `<button class="btn btn-ghost" type="button" data-proof="${signedUrl}" data-ref="${row.ref_code}">Lihat Bukti</button>` : ''}
-            ${waLink ? `<a class="btn btn-ghost" href="${waLink}" target="_blank" rel="noopener">Chat WA Buyer</a>` : ''}
+            ${isLv ? `<button class="btn btn-ghost" type="button" data-req-key="${row.id}">Salin Request Key</button>` : ''}
+            <button class="btn btn-ghost" type="button" data-save-note="${row.id}">Simpan Pesan</button>
             <button class="btn btn-success" type="button" data-act="confirmed" data-id="${row.id}">Konfirmasi</button>
             <button class="btn btn-danger" type="button" data-act="rejected" data-id="${row.id}">Tolak</button>
+            ${waHref ? `<a class="btn btn-ghost" id="wa-reply-${row.id}" href="${waHref}" target="_blank" rel="noopener">Balas WA + Pesan</a>` : ''}
           </div>
         `;
         list.appendChild(el);
       }
 
+      list.oninput = (e) => {
+        const inp = e.target.closest('input[id^="note-"]');
+        if (!inp) return;
+        const id = inp.id.replace('note-', '');
+        const row = cachedOrders.find((r) => String(r.id) === id);
+        const waEl = document.getElementById('wa-reply-' + id);
+        if (row && waEl) {
+          waEl.href = buildReplyWaHref(row, inp.value);
+        }
+      };
+
       list.onclick = async (e) => {
+        const presetBtn = e.target.closest('[data-preset]');
+        if (presetBtn) {
+          const inp = document.getElementById('note-' + presetBtn.dataset.id);
+          if (inp) {
+            inp.value = presetBtn.dataset.preset;
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            inp.focus();
+          }
+          return;
+        }
+
+        const reqBtn = e.target.closest('[data-req-key]');
+        if (reqBtn) {
+          const row = cachedOrders.find((r) => String(r.id) === reqBtn.dataset.reqKey);
+          if (!row) return;
+          const reqText = `Req Key LV Proxy\n- Ref: ${row.ref_code}\n- Paket: ${row.package_label}\n- WA Buyer: ${row.buyer_name}`;
+          return copyText(reqText, 'Format request key disalin!');
+        }
+
         const proofBtn = e.target.closest('[data-proof]');
         if (proofBtn) return openImageModal(proofBtn.dataset.proof, 'BUKTI ' + proofBtn.dataset.ref);
+
+        const saveBtn = e.target.closest('[data-save-note]');
+        if (saveBtn) {
+          const id = saveBtn.dataset.saveNote;
+          const adminNote = document.getElementById('note-' + id)?.value || '';
+          const { error: nErr } = await supabase.from('orders').update({ admin_note: adminNote }).eq('id', id);
+          if (nErr) return showToast('Gagal simpan pesan: ' + nErr.message);
+          showToast('Pesan/key tersimpan!');
+          return loadAdminOrders();
+        }
 
         const actBtn = e.target.closest('[data-act]');
         if (!actBtn) return;
