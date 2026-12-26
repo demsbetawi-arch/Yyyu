@@ -1,4 +1,4 @@
 window.FAREL_CONFIG = {
   SUPABASE_URL: "https://vrqqqelautjvvvzaylfu.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-KEY"
+  SUPABASE_ANON_KEY: "sb_publishable_bhgoNh-zcOOguCeCs_skAA_7xbipclZ"
 };
